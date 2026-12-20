@@ -928,6 +928,13 @@ class AppCaptureOcrMixin:
                 except Exception:
                     pass
                 self._apply_preview_text(self._preview_placeholder_text())
+                # The main OCR worker already recognizes the same live frame.
+                # RapidOCR serializes inference with a process-wide lock, so a
+                # second Preview job every 500 ms directly delays subtitles.
+                # Reuse the main worker's latest image/text while translation
+                # is running; keep independent Preview OCR when stopped.
+                if bool(getattr(self, "is_running", False)):
+                    return
                 self._schedule_preview_ocr(
                     screenshot_pil,
                     paddleocr_settings,

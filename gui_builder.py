@@ -311,6 +311,13 @@ def _widget_exists(widget):
         return False
 
 
+def _widget_is_mapped(widget):
+    try:
+        return widget is not None and bool(widget.winfo_ismapped())
+    except (AttributeError, tk.TclError):
+        return False
+
+
 def _update_runtime_metric_gauges(app):
     metrics = getattr(app, "runtime_metrics", None)
     set_gauge = getattr(metrics, "set_gauge", None)
@@ -364,24 +371,28 @@ def _cancel_runtime_metrics_refresh(app):
     app.runtime_metrics_refresh_after_id = None
 
 
-def _refresh_runtime_metrics_panel(app, schedule_next=True):
+def _refresh_runtime_metrics_panel(app, schedule_next=True, force=False):
     metrics = getattr(app, "runtime_metrics", None)
     text_widget = getattr(app, "runtime_metrics_text", None)
     if metrics is None or not _widget_exists(text_widget):
         return
 
     try:
-        _update_runtime_metric_gauges(app)
-        content = _format_runtime_metrics_snapshot(metrics.snapshot())
-        # The panel refreshes at 1 Hz for the whole session and is usually
-        # idle; skip the Tk delete+insert (a full re-layout) when the rendered
-        # text has not changed.
-        if content != getattr(app, "_runtime_metrics_last_rendered", None):
-            text_widget.config(state=tk.NORMAL)
-            text_widget.delete("1.0", tk.END)
-            text_widget.insert(tk.END, content)
-            text_widget.config(state=tk.DISABLED)
-            app._runtime_metrics_last_rendered = content
+        # The diagnostics tab is hidden for most sessions. Avoid sorting every
+        # timing window and rebuilding the full report once per second until
+        # the widget is actually visible (or an explicit initial render asks
+        # for it).
+        if force or _widget_is_mapped(text_widget):
+            _update_runtime_metric_gauges(app)
+            content = _format_runtime_metrics_snapshot(metrics.snapshot())
+            # Skip the Tk delete+insert (a full re-layout) when the rendered
+            # text has not changed.
+            if content != getattr(app, "_runtime_metrics_last_rendered", None):
+                text_widget.config(state=tk.NORMAL)
+                text_widget.delete("1.0", tk.END)
+                text_widget.insert(tk.END, content)
+                text_widget.config(state=tk.DISABLED)
+                app._runtime_metrics_last_rendered = content
     except tk.TclError:
         return
     except Exception as e:
@@ -408,7 +419,7 @@ def _reset_runtime_metrics_panel(app):
             log_debug(f"Runtime metrics reset failed: {e}")
     # Force a re-render even if the formatted text coincidentally matches.
     app._runtime_metrics_last_rendered = None
-    _refresh_runtime_metrics_panel(app, schedule_next=False)
+    _refresh_runtime_metrics_panel(app, schedule_next=False, force=True)
 
 
 def _copy_runtime_metrics_summary(app):

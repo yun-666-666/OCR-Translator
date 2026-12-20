@@ -1,0 +1,184 @@
+{
+  "generated_at_unix": 1787505612.3493218,
+  "pipeline": {
+    "summary": {
+      "cold_engine_seconds": 0.7331659999999829,
+      "translation_ready": true,
+      "ocr_similarity_mean": 0.9944489211209597,
+      "stages": {
+        "capture_seconds": {
+          "count": 6,
+          "median_seconds": 0.00022984999986874755,
+          "p90_seconds": 0.0005084000003989786,
+          "mean_seconds": 0.0002341000000948649
+        },
+        "ocr_seconds": {
+          "count": 6,
+          "median_seconds": 0.03724874999943495,
+          "p90_seconds": 0.03854640000008658,
+          "mean_seconds": 0.03706094999991668
+        },
+        "stability_seconds": {
+          "count": 6,
+          "median_seconds": 5.300000020724838e-05,
+          "p90_seconds": 0.00031599999965692405,
+          "mean_seconds": 9.913333345442273e-05
+        },
+        "translation_seconds": {
+          "count": 6,
+          "median_seconds": 0.3862315500000477,
+          "p90_seconds": 0.6136489000000438,
+          "mean_seconds": 0.42244385000003604
+        },
+        "display_seconds": {
+          "count": 6,
+          "median_seconds": 9.449999652133556e-06,
+          "p90_seconds": 0.00018120000004273606,
+          "mean_seconds": 3.816666639977484e-05
+        },
+        "total_seconds": {
+          "count": 6,
+          "median_seconds": 0.4222147500004212,
+          "p90_seconds": 0.6525117999999566,
+          "mean_seconds": 0.4598973666669129
+        }
+      }
+    },
+    "records": [
+      {
+        "run": 1,
+        "sample": 1,
+        "source": "Press E to open your inventory.",
+        "recognized": "Press E to open your inventory.",
+        "translation": "按 E 键打开物品栏。",
+        "ocr_lines": 1,
+        "ocr_similarity": 1.0,
+        "stability_action": "submit",
+        "capture_seconds": 0.00010300000030838419,
+        "ocr_seconds": 0.03661649999958172,
+        "stability_seconds": 0.00031599999965692405,
+        "translation_seconds": 0.4039594000005309,
+        "display_seconds": 0.00018120000004273606,
+        "total_seconds": 0.44120100000054663
+      },
+      {
+        "run": 1,
+        "sample": 2,
+        "source": "Critical hit chance increased by 15%.",
+        "recognized": "Critical hit chance increased by 15%",
+        "translation": "暴击几率增加了15%",
+        "ocr_lines": 1,
+        "ocr_similarity": 0.9863013698630136,
+        "stability_action": "wait",
+        "capture_seconds": 0.0002260999999634805,
+        "ocr_seconds": 0.03648799999973562,
+        "stability_seconds": 7.720000030531082e-05,
+        "translation_seconds": 0.32859370000005583,
+        "display_seconds": 1.0799999472510535e-05,
+        "total_seconds": 0.36542050000025483
+      },
+      {
+        "run": 1,
+        "sample": 3,
+        "source": "The gate won't open until all enemies are defeated.",
+        "recognized": "The gate won't open until all enemies are defeated.",
+        "translation": "大门只有在所有敌人都被击败后才会打开。",
+        "ocr_lines": 1,
+        "ocr_similarity": 1.0,
+        "stability_action": "submit",
+        "capture_seconds": 9.820000013860408e-05,
+        "ocr_seconds": 0.03788099999928818,
+        "stability_seconds": 4.799999987881165e-05,
+        "translation_seconds": 0.5030540999996447,
+        "display_seconds": 8.89999955688836e-06,
+        "total_seconds": 0.5411074000003282
+      },
+      {
+        "run": 1,
+        "sample": 4,
+        "source": "Are you sure you want to overwrite Slot 2?",
+        "recognized": "Are you sure you want to overwrite Slot 2?",
+        "translation": "您确定要覆盖第 2 个槽位吗？",
+        "ocr_lines": 1,
+        "ocr_similarity": 1.0,
+        "stability_action": "submit",
+        "capture_seconds": 0.00023529999998572748,
+        "ocr_seconds": 0.03854640000008658,
+        "stability_seconds": 5.050000072515104e-05,
+        "translation_seconds": 0.6136489000000438,
+        "display_seconds": 9.499999578110874e-06,
+        "total_seconds": 0.6525117999999566
+      },
+      {
+        "run": 1,
+        "sample": 5,
+        "source": "No signal. Reconnecting...",
+        "recognized": "No signal. Reconnecting..",
+        "translation": "没有信号。正在重新连接。",
+        "ocr_lines": 1,
+        "ocr_similarity": 0.9803921568627451,
+        "stability_action": "submit",
+        "capture_seconds": 0.00023359999977401458,
+        "ocr_seconds": 0.034406400000079884,
+        "stability_seconds": 5.5499999689345714e-05,
+        "translation_seconds": 0.36850369999956456,
+        "display_seconds": 9.200000022246968e-06,
+        "total_seconds": 0.40322850000029575
+      },
+      {
+        "run": 1,
+        "sample": 6,
+        "source": "We should head back before nightfall.",
+        "recognized": "We should head back before nightfall.",
+        "translation": "我们应该在日落之前返回。",
+        "ocr_lines": 1,
+        "ocr_similarity": 1.0,
+        "stability_action": "submit",
+        "capture_seconds": 0.0005084000003989786,
+        "ocr_seconds": 0.038427400000728085,
+        "stability_seconds": 4.760000047099311e-05,
+        "translation_seconds": 0.3169033000003765,
+        "display_seconds": 9.399999726156238e-06,
+        "total_seconds": 0.35591500000009546
+      }
+    ]
+  },
+  "preview_contention": {
+    "formal_only": {
+      "count": 8,
+      "median_seconds": 0.04023200000028737,
+      "p90_seconds": 0.04332649999923888,
+      "mean_seconds": 0.04062019999980748
+    },
+    "with_preview": {
+      "count": 8,
+      "median_seconds": 0.039629949999834935,
+      "p90_seconds": 0.07657229999949777,
+      "mean_seconds": 0.04413653749998048
+    }
+  },
+  "debug_log": {
+    "path": "translator_debug.log",
+    "present": true,
+    "capture_seconds": {
+      "count": 463,
+      "median_seconds": 0.015,
+      "p90_seconds": 0.016,
+      "mean_seconds": 0.01106047516198704
+    },
+    "rapidocr_seconds": {
+      "count": 436,
+      "median_seconds": 0.1955,
+      "p90_seconds": 0.235,
+      "mean_seconds": 0.20755275229357797
+    },
+    "local_translation_seconds": {
+      "count": 2350,
+      "median_seconds": 0.391,
+      "p90_seconds": 0.578,
+      "mean_seconds": 0.40683276595744683
+    },
+    "unified_cache_hits": 30,
+    "duplicate_inflight_skips": 277
+  }
+}

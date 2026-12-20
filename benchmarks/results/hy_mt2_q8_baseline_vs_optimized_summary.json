@@ -1,0 +1,28 @@
+{
+  "trials": 3,
+  "samples_per_trial": 22,
+  "requests_per_profile": 66,
+  "trial_files": [
+    "hy_mt2_q8_trial1.json",
+    "hy_mt2_q8_trial2.json",
+    "hy_mt2_q8_trial3.json"
+  ],
+  "average": {
+    "baseline": {
+      "median_seconds": 0.411509,
+      "p90_seconds": 0.630243,
+      "char2_f1": 0.726076,
+      "term_pass_rate": 0.818182,
+      "protected_pass_rate": 0.984848,
+      "combined_quality": 0.779466
+    },
+    "optimized": {
+      "median_seconds": 0.392853,
+      "p90_seconds": 0.630239,
+      "char2_f1": 0.774236,
+      "term_pass_rate": 0.863636,
+      "protected_pass_rate": 1.0,
+      "combined_quality": 0.821511
+    }
+  }
+}

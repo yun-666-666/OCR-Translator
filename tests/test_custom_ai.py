@@ -6344,6 +6344,44 @@ class CustomAIProviderTests(unittest.TestCase):
             self.assertEqual(call.kwargs["interval_seconds"], 5.0)
             self.assertNotIn("secret subtitle", call.args[1])
 
+    def test_unified_cache_hit_and_store_use_coalesced_content_free_logs(self):
+        cache = UnifiedTranslationCache(max_size=10)
+
+        with patch(
+            "unified_translation_cache.log_debug_coalesced"
+        ) as log_coalesced:
+            cache.store(
+                "secret subtitle",
+                "en",
+                "zh-CN",
+                "custom_ai",
+                "secret translation",
+            )
+            self.assertEqual(
+                cache.get(
+                    "secret subtitle",
+                    "en",
+                    "zh-CN",
+                    "custom_ai",
+                ),
+                "secret translation",
+            )
+
+        self.assertEqual(log_coalesced.call_count, 2)
+        store_call, hit_call = log_coalesced.call_args_list
+        self.assertEqual(
+            store_call.args[0],
+            ("unified-cache-store", "custom_ai", "en", "zh-cn", ""),
+        )
+        self.assertEqual(
+            hit_call.args[0],
+            ("unified-cache-hit", "custom_ai", "en", "zh-cn", ""),
+        )
+        for call in (store_call, hit_call):
+            self.assertEqual(call.kwargs["interval_seconds"], 5.0)
+            self.assertNotIn("secret subtitle", call.args[1])
+            self.assertNotIn("secret translation", call.args[1])
+
     def test_get_stats_uses_provider_index_without_scanning_cache_keys(self):
         class NoKeysDict(dict):
             def keys(self):

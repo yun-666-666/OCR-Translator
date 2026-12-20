@@ -1,0 +1,40 @@
+{
+  "corpus": "benchmarks/hy_mt2_en_zh_game_holdout.jsonl",
+  "samples": 30,
+  "frozen_holdout": true,
+  "local_hy_mt2": {
+    "profile": "lexicon",
+    "median_seconds": 0.36248370000066643,
+    "p90_seconds": 0.4686793000000762,
+    "mean_seconds": 0.36692254333320307,
+    "combined_quality": 0.7448446067092579,
+    "term_pass_rate": 0.6333333333333333,
+    "protected_pass_rate": 1.0,
+    "result_file": "hy_mt2_lexicon_holdout_fixed.json"
+  },
+  "online_gpt_test2": {
+    "profile_name": "GPT-Test2",
+    "model": "gpt-5.6-luna",
+    "host": "relay.example",
+    "latency_mode": "stream",
+    "median_seconds": 2.0703727499994784,
+    "p90_seconds": 2.8712655999988783,
+    "mean_seconds": 3.0100218199998685,
+    "combined_quality": 0.8465926642869545,
+    "term_pass_rate": 0.7333333333333333,
+    "protected_pass_rate": 1.0,
+    "maximum_observed_seconds": 25.2804934999986,
+    "result_file": "gpt_test2_holdout_aggregate.json"
+  },
+  "comparison": {
+    "online_median_latency_multiplier": 5.711629929830423,
+    "online_p90_latency_multiplier": 6.12629062132339,
+    "online_combined_quality_delta": 0.10174805757769656
+  },
+  "review_notes": [
+    "Strict required-term scoring penalizes valid synonyms, so it is not a semantic pass rate.",
+    "The online profile preserved every real placeholder after the percentage/printf detector was corrected.",
+    "The online output materially omitted boss specificity in the boss-save sample.",
+    "The local output still has weaker terminology or nuance on reload, markup scope, quest aspect, and permanent destruction."
+  ]
+}

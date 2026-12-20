@@ -1,5 +1,8 @@
+import types
 import unittest
+from unittest.mock import Mock
 
+import gui_builder
 from runtime_metrics import RuntimeMetrics
 
 
@@ -69,6 +72,77 @@ class RuntimeMetricsTests(unittest.TestCase):
         self.assertNotIn("Bearer abc123XYZ", snapshot_value)
         self.assertNotIn("Authorization:", summary)
         self.assertNotIn("sk-test-secret", summary)
+
+
+class RuntimeMetricsPanelTests(unittest.TestCase):
+    class TextWidget:
+        def __init__(self, mapped):
+            self.mapped = mapped
+            self.config = Mock()
+            self.delete = Mock()
+            self.insert = Mock()
+
+        def winfo_exists(self):
+            return True
+
+        def winfo_ismapped(self):
+            return self.mapped
+
+    def test_hidden_panel_skips_snapshot_but_keeps_refresh_scheduled(self):
+        text_widget = self.TextWidget(mapped=False)
+        metrics = types.SimpleNamespace(
+            snapshot=Mock(side_effect=AssertionError("hidden panel must not snapshot")),
+            set_gauge=Mock(),
+        )
+        root = types.SimpleNamespace(after=Mock(return_value="metrics-after"))
+        app = types.SimpleNamespace(
+            runtime_metrics=metrics,
+            runtime_metrics_text=text_widget,
+            runtime_metrics_refresh_after_id=None,
+            root=root,
+        )
+
+        gui_builder._refresh_runtime_metrics_panel(app)
+
+        metrics.snapshot.assert_not_called()
+        metrics.set_gauge.assert_not_called()
+        text_widget.config.assert_not_called()
+        text_widget.delete.assert_not_called()
+        text_widget.insert.assert_not_called()
+        root.after.assert_called_once_with(
+            1000,
+            gui_builder._refresh_runtime_metrics_panel,
+            app,
+        )
+        self.assertEqual(app.runtime_metrics_refresh_after_id, "metrics-after")
+
+    def test_force_refresh_renders_initial_hidden_panel(self):
+        text_widget = self.TextWidget(mapped=False)
+        metrics = RuntimeMetrics(max_age_seconds=0)
+        metrics.record_timing("capture_duration", 0.125)
+        app = types.SimpleNamespace(
+            runtime_metrics=metrics,
+            runtime_metrics_text=text_widget,
+            runtime_metrics_refresh_after_id=None,
+            root=types.SimpleNamespace(after=Mock(return_value="metrics-after")),
+            active_translation_calls=set(),
+            active_ocr_calls=set(),
+            ocr_queue=None,
+            translation_handler=None,
+            max_concurrent_translation_calls=1,
+        )
+
+        gui_builder._refresh_runtime_metrics_panel(
+            app,
+            schedule_next=False,
+            force=True,
+        )
+
+        text_widget.delete.assert_called_once()
+        text_widget.insert.assert_called_once()
+        rendered = text_widget.insert.call_args.args[1]
+        self.assertIn("Capture", rendered)
+        self.assertIn("0.125s", rendered)
 
 
 if __name__ == "__main__":

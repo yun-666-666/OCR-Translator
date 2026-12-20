@@ -1,0 +1,30 @@
+{"id":"fast_travel_nearby","category":"game_ui","source":"Fast travel is unavailable while enemies are nearby.","reference":"附近有敌人时无法快速旅行。","must_contain":["快速旅行","敌人"]}
+{"id":"reload_key","category":"game_ui","source":"Hold R to reload.","reference":"按住 R 键装弹。","must_contain":["R","装弹"]}
+{"id":"armor_durability","category":"combat","source":"Armor durability decreased by 10%.","reference":"护甲耐久度降低了10%。","must_contain":["护甲","耐久度","10%"]}
+{"id":"level_requirement","category":"game_ui","source":"Requires Level 12.","reference":"需要达到12级。","must_contain":["12级"]}
+{"id":"encumbered_sprint","category":"game_ui","source":"You are carrying too much to sprint.","reference":"负重过高，无法冲刺。","must_contain":["负重","冲刺"]}
+{"id":"door_other_side","category":"dialogue","source":"This door can only be opened from the other side.","reference":"这扇门只能从另一侧打开。","must_contain":["门","另一侧"]}
+{"id":"ritual_dawn","category":"dialogue","source":"The ritual must be completed before dawn.","reference":"仪式必须在黎明前完成。","must_contain":["仪式","黎明"]}
+{"id":"dialogue_return","category":"dialogue","source":"I thought you would never come back.","reference":"我还以为你再也不会回来了。","must_contain":["回来"]}
+{"id":"dialogue_trust","category":"dialogue","source":"Don't make me regret trusting you.","reference":"别让我后悔信任你。","must_contain":["后悔","信任"]}
+{"id":"server_maintenance","category":"system","source":"Server maintenance begins in 5 minutes.","reference":"服务器维护将在5分钟后开始。","must_contain":["服务器维护","5分钟"]}
+{"id":"connection_lost","category":"system","source":"Connection lost. Attempting to reconnect...","reference":"连接已断开。正在尝试重新连接……","must_contain":["连接","重新连接"]}
+{"id":"controller_battery","category":"system","source":"Controller battery low. Connect a USB cable.","reference":"控制器电量不足。请连接 USB 线缆。","must_contain":["控制器","电量不足","USB"]}
+{"id":"player_damage","category":"placeholder","source":"{player} dealt {amount} damage.","reference":"{player}造成了{amount}点伤害。","must_contain":["{player}","{amount}","伤害"]}
+{"id":"revive_ally","category":"placeholder","source":"Revive [ALLY_NAME] within {seconds}s.","reference":"在{seconds}秒内复活[ALLY_NAME]。","must_contain":["[ALLY_NAME]","{seconds}","复活"]}
+{"id":"legendary_markup","category":"markup","source":"<color=#FFD700>Legendary</color> item acquired!","reference":"已获得<color=#FFD700>传奇</color>物品！","must_contain":["<color=#FFD700>","</color>","传奇"]}
+{"id":"printf_continue","category":"placeholder","source":"Press %s to continue.","reference":"按 %s 键继续。","must_contain":["%s","继续"]}
+{"id":"currency_multiline","category":"linebreak","source":"Gold: 1,250\nGems: 48","reference":"金币：1,250\n宝石：48","must_contain":["金币","1,250","宝石","48"]}
+{"id":"mana_regeneration","category":"combat","source":"Mana regeneration increased by 20%.","reference":"法力恢复速度提高了20%。","must_contain":["法力","20%"]}
+{"id":"party_left","category":"placeholder","source":"%s left the party.","reference":"%s离开了队伍。","must_contain":["%s","队伍"]}
+{"id":"signal_restored","category":"system","source":"Signal restored.","reference":"信号已恢复。","must_contain":["信号","恢复"]}
+{"id":"quest_updated","category":"game_ui","source":"Quest updated: Find the hidden entrance.","reference":"任务已更新：寻找隐藏入口。","must_contain":["任务已更新","隐藏入口"]}
+{"id":"objective_mine","category":"game_ui","source":"New objective: Escape the collapsing mine.","reference":"新目标：逃离正在坍塌的矿井。","must_contain":["新目标","矿井"]}
+{"id":"inventory_full","category":"game_ui","source":"Your inventory is full.","reference":"你的物品栏已满。","must_contain":["物品栏","已满"]}
+{"id":"boss_save","category":"game_ui","source":"You cannot save during a boss fight.","reference":"首领战期间无法保存。","must_contain":["首领战","无法保存"]}
+{"id":"dismantle_item","category":"game_ui","source":"Dismantling this item will destroy it permanently.","reference":"拆解此物品会将其永久销毁。","must_contain":["拆解","永久销毁"]}
+{"id":"skill_refund","category":"game_ui","source":"All skill points have been refunded.","reference":"所有技能点已返还。","must_contain":["技能点","返还"]}
+{"id":"matchmaking_failed","category":"system","source":"Matchmaking failed. Please try again later.","reference":"匹配失败，请稍后重试。","must_contain":["匹配失败","重试"]}
+{"id":"crossplay_lobby","category":"system","source":"Cross-play must be enabled to join this lobby.","reference":"必须启用跨平台联机才能加入此大厅。","must_contain":["跨平台","大厅"]}
+{"id":"bleeding_damage","category":"combat","source":"Bleeding deals 5 damage every 2 seconds.","reference":"流血效果每2秒造成5点伤害。","must_contain":["流血","2秒","5"]}
+{"id":"movement_duration","category":"placeholder","source":"Increase movement speed by 8% for {duration}s.","reference":"移动速度提高8%，持续{duration}秒。","must_contain":["移动速度","8%","{duration}"]}

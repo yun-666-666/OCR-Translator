@@ -136,6 +136,25 @@ class PreviewLatestOnlyOcrTests(unittest.TestCase):
         schedule.assert_called_once()
         self.assertIs(schedule.call_args.args[1], settings)
 
+    def test_running_translation_reuses_main_ocr_without_preview_inference(self):
+        host = _PreviewHost()
+        host._ocr_model = RAPIDOCR_MODEL_CODE
+        host.is_running = True
+        settings = RapidOCRSettings(min_score=0.82)
+
+        with patch(
+            "worker_threads.get_rapidocr_settings_from_app",
+            return_value=settings,
+        ), patch.object(
+            host,
+            "_schedule_preview_ocr",
+            return_value=True,
+        ) as schedule:
+            host.refresh_ocr_preview()
+
+        schedule.assert_not_called()
+        self.assertEqual(host.preview_text_widget.texts[-1], "main worker text")
+
     def test_high_frequency_refresh_keeps_one_inflight_and_latest_pending(self):
         host = _PreviewHost()
         host._ensure_preview_ocr_runtime()

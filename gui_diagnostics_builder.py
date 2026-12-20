@@ -78,7 +78,7 @@ def create_debug_tab(app):
     app.runtime_metrics_text.pack(fill="both", expand=True, padx=5, pady=5)
     app.runtime_metrics_text.config(state=tk.DISABLED)
     _cancel_runtime_metrics_refresh(app)
-    _refresh_runtime_metrics_panel(app)
+    _refresh_runtime_metrics_panel(app, force=True)
 
     log_frame = ttk.LabelFrame(frame, text=app.ui_lang.get_label("app_log_label"))
     log_frame.pack(fill="both", expand=True, padx=5, pady=5)

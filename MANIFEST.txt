@@ -1,7 +1,7 @@
 ﻿Backup: pre_stelliberty_md3m_ui
 Created: 2026-05-30 12:49:20 +08:00
-Source: C:\Users\wordy\Desktop\OCR-Translator-3.9.6
-Destination: C:\Users\wordy\Desktop\OCR-Translator-3.9.6\backups\pre_stelliberty_md3m_ui_20260530_124919
+Source: [local path omitted]
+Destination: [local path omitted]
 Excluded: backups
 
 Files:

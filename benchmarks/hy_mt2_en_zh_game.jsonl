@@ -1,0 +1,22 @@
+{"id":"ui_inventory","category":"game_ui","source":"Press E to open your inventory.","reference":"按 E 键打开物品栏。","must_contain":["物品栏"]}
+{"id":"combat_critical","category":"combat","source":"Critical hit chance increased by 15%.","reference":"暴击几率提高了15%。","must_contain":["暴击","15%"]}
+{"id":"save_point","category":"game_ui","source":"You cannot use the save point during combat.","reference":"战斗中无法使用存档点。","must_contain":["存档点","战斗"]}
+{"id":"locked_gate","category":"dialogue","source":"The gate won't open until all enemies are defeated.","reference":"击败所有敌人后，大门才会打开。","must_contain":["敌人","大门"]}
+{"id":"overwrite_slot","category":"game_ui","source":"Are you sure you want to overwrite Slot 2?","reference":"确定要覆盖存档槽2吗？","must_contain":["覆盖","2"]}
+{"id":"damage_cooldown","category":"placeholder","source":"Damage: {damage} / Cooldown: {seconds}s","reference":"伤害：{damage} / 冷却时间：{seconds}秒","must_contain":["伤害","冷却时间","{damage}","{seconds}"]}
+{"id":"sprint_tag","category":"markup","source":"Hold <b>Shift</b> to sprint.","reference":"按住<b>Shift</b>奔跑。","must_contain":["<b>","</b>","Shift"]}
+{"id":"bound_item","category":"game_ui","source":"This item is bound to your account and cannot be traded.","reference":"此物品已绑定到你的账号，无法交易。","must_contain":["绑定","无法交易"]}
+{"id":"quest_complete","category":"game_ui","source":"Quest completed: The Lost Heir","reference":"任务完成：失落的继承人","must_contain":["任务完成"]}
+{"id":"mana_low","category":"combat","source":"Not enough mana to cast this skill.","reference":"法力不足，无法施放此技能。","must_contain":["法力不足","技能"]}
+{"id":"interact_key","category":"game_ui","source":"Press F to interact.","reference":"按 F 键互动。","must_contain":["F","互动"]}
+{"id":"reconnect","category":"system","source":"No signal. Reconnecting...","reference":"无信号。正在重新连接……","must_contain":["无信号","重新连接"]}
+{"id":"dialogue_regret","category":"dialogue","source":"I never asked for any of this.","reference":"我从未要求过这一切。","must_contain":["从未"]}
+{"id":"dialogue_nightfall","category":"dialogue","source":"We should head back before nightfall.","reference":"我们应该在天黑前返回。","must_contain":["返回"]}
+{"id":"new_game","category":"game_ui","source":"New Game","reference":"新游戏","must_contain":["新游戏"]}
+{"id":"controller","category":"system","source":"Controller disconnected. Please reconnect it.","reference":"控制器已断开。请重新连接。","must_contain":["控制器","重新连接"]}
+{"id":"checkpoint","category":"game_ui","source":"Checkpoint reached.","reference":"已到达检查点。","must_contain":["检查点"]}
+{"id":"skill_cooldown","category":"combat","source":"This skill is still on cooldown.","reference":"此技能仍在冷却中。","must_contain":["技能","冷却"]}
+{"id":"status_multiline","category":"linebreak","source":"Health: 80%\nMana: 35%","reference":"生命值：80%\n法力：35%","must_contain":["80%","35%"]}
+{"id":"printf_party","category":"placeholder","source":"%s joined the party.","reference":"%s加入了队伍。","must_contain":["%s","队伍"]}
+{"id":"named_item","category":"placeholder","source":"[PLAYER_NAME] found {item_name}.","reference":"[PLAYER_NAME]找到了{item_name}。","must_contain":["[PLAYER_NAME]","{item_name}"]}
+{"id":"color_warning","category":"markup","source":"<color=red>Warning</color>: Low health!","reference":"<color=red>警告</color>：生命值过低！","must_contain":["<color=red>","</color>","生命值"]}

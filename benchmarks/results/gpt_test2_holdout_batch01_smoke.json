@@ -1,0 +1,48 @@
+{
+  "generated_at_unix": 1787508277.9982016,
+  "profile": {
+    "name": "GPT-Test2",
+    "model": "gpt-5.6-luna",
+    "host": "relay.example",
+    "wire_api": "chat_completions",
+    "structured_output_mode": "auto",
+    "reasoning_effort": "none"
+  },
+  "source_lang": "English",
+  "target_lang": "Simplified Chinese",
+  "latency_mode": "stream",
+  "corpus": "benchmarks/hy_mt2_en_zh_game_holdout.jsonl",
+  "offset": 0,
+  "limit": 1,
+  "summary": {
+    "samples": 1,
+    "median_seconds": 2.866630599999553,
+    "p90_seconds": 2.866630599999553,
+    "mean_seconds": 2.866630599999553,
+    "char2_f1": 1.0,
+    "term_pass_rate": 1.0,
+    "protected_pass_rate": 1.0,
+    "combined_quality": 1.0,
+    "mean_input_tokens": 174,
+    "mean_output_tokens": 13
+  },
+  "records": [
+    {
+      "sample_index": 1,
+      "id": "fast_travel_nearby",
+      "category": "game_ui",
+      "source": "Fast travel is unavailable while enemies are nearby.",
+      "reference": "附近有敌人时无法快速旅行。",
+      "output": "附近有敌人时无法快速旅行。",
+      "seconds": 2.866630599999553,
+      "provider_seconds": 2.875,
+      "input_tokens": 174,
+      "output_tokens": 13,
+      "char2_f1": 1.0,
+      "term_pass": true,
+      "protected_pass": true,
+      "has_chinese": true,
+      "combined": 1.0
+    }
+  ]
+}

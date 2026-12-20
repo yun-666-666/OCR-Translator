@@ -800,13 +800,31 @@ class UnifiedTranslationCache:
         # sanitize + a synchronous file write/flush (and possibly a rotation),
         # which must not serialize other threads behind the cache lock.
         if hit:
-            if provider.lower() == "deepl_api" and "model_type" in kwargs:
-                log_debug(
+            normalized_provider = str(provider).lower()
+            normalized_source = str(source_lang).lower()
+            normalized_target = str(target_lang).lower()
+            model_type = ""
+            if normalized_provider == "deepl_api" and "model_type" in kwargs:
+                model_type = str(kwargs["model_type"])
+                hit_message = (
                     f"Unified cache HIT: {provider} {source_lang}->{target_lang} "
                     f"(model_type={kwargs['model_type']})"
                 )
             else:
-                log_debug(f"Unified cache HIT: {provider} {source_lang}->{target_lang}")
+                hit_message = (
+                    f"Unified cache HIT: {provider} {source_lang}->{target_lang}"
+                )
+            log_debug_coalesced(
+                (
+                    "unified-cache-hit",
+                    normalized_provider,
+                    normalized_source,
+                    normalized_target,
+                    model_type,
+                ),
+                hit_message,
+                interval_seconds=5.0,
+            )
             return translation
 
         normalized_provider = str(provider).lower()
@@ -848,6 +866,7 @@ class UnifiedTranslationCache:
             **kwargs,
         )
         operation = None
+        evicted_count = 0
         missing = object()
 
         with self.lock:
@@ -856,7 +875,7 @@ class UnifiedTranslationCache:
             translation_changed = is_new_entry or existing_translation != translation
 
             if is_new_entry and len(self._cache) >= self.max_size:
-                self._evict_lru_entries()
+                evicted_count = self._evict_lru_entries()
 
             self._cache[cache_key] = translation
             if is_new_entry:
@@ -875,13 +894,33 @@ class UnifiedTranslationCache:
 
         # Log outside the lock (regex sanitize + file write/flush must not be
         # serialized behind the cache lock; the UI thread also takes it).
-        if provider.lower() == "deepl_api" and "model_type" in kwargs:
-            log_debug(
+        normalized_provider = str(provider).lower()
+        normalized_source = str(source_lang).lower()
+        normalized_target = str(target_lang).lower()
+        model_type = ""
+        if normalized_provider == "deepl_api" and "model_type" in kwargs:
+            model_type = str(kwargs["model_type"])
+            store_message = (
                 f"Unified cache STORE: {provider} {source_lang}->{target_lang} "
                 f"(model_type={kwargs['model_type']})"
             )
         else:
-            log_debug(f"Unified cache STORE: {provider} {source_lang}->{target_lang}")
+            store_message = (
+                f"Unified cache STORE: {provider} {source_lang}->{target_lang}"
+            )
+        log_debug_coalesced(
+            (
+                "unified-cache-store",
+                normalized_provider,
+                normalized_source,
+                normalized_target,
+                model_type,
+            ),
+            store_message,
+            interval_seconds=5.0,
+        )
+        if evicted_count:
+            log_debug(f"Evicted {evicted_count} LRU cache entries")
 
         if operation is not None:
             succeeded = self._apply_persistence_operation(operation)
@@ -907,8 +946,7 @@ class UnifiedTranslationCache:
             if not self._full_resync_required and cache_key[3] not in self._dirty_provider_clears:
                 self._dirty_upserts.pop(cache_key, None)
                 self._dirty_deletes.add(cache_key)
-
-        log_debug(f"Evicted {evict_count} LRU cache entries")
+        return evict_count
 
     def clear_all(self):
         """Clear all cached translations."""
